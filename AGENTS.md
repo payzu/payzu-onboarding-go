@@ -5,7 +5,7 @@ Official Go SDK to open accounts and to check a person by the face, for code tha
 ## Install
 
 ```bash
-go get github.com/payzu/payzu-onboarding-go@v0.3.1
+go get github.com/payzu/payzu-onboarding-go@v0.4.0
 ```
 
 Go 1.23 or later, with only the standard library.

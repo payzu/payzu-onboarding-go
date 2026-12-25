@@ -9,7 +9,7 @@ IA: leia o [AGENTS.md](AGENTS.md).
 Use Go 1.23 ou superior. Na pasta do seu módulo, execute o comando abaixo. O SDK usa apenas a biblioteca padrão.
 
 ```sh
-go get github.com/payzu/payzu-onboarding-go@v0.3.1
+go get github.com/payzu/payzu-onboarding-go@v0.4.0
 ```
 
 ## Consultar uma proposta

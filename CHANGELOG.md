@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Mudanças incompatíveis
+
+- Em `FaceAuthenticationPageItemsInner`, `CheckKind` passa de `string` para `NullableString`. `GetCheckKind()` continua devolvendo `string`, vazia quando a API manda nulo.
+
+### Correções
+
+- `check_kind` da lista de autenticações faciais aceita nulo no tipo.
+
 ## 0.3.1
 
 ### Correções

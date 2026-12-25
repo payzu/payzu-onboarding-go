@@ -29,8 +29,8 @@ type FaceAuthenticationPageItemsInner struct {
 	ExternalId string `json:"external_id"`
 	// Status da tentativa: `pending` (aberta, esperando a captura ou o resultado), `approved`, `rejected` (motivo em `rejection_reason`), `expired` (o prazo `expires_at` passou com ela aberta) ou `canceled` (encerrada sem resultado; motivo em `rejection_reason`).
 	Status string `json:"status"`
-	// Tipo da captura: `face_auth`, a face comparada com a captura de referência que o CPF já tem; `pf_onboarding`, quando o CPF ainda não tinha captura de referência e a tentativa abriu o cadastro da pessoa física.
-	CheckKind string `json:"check_kind"`
+	// Tipo da captura: `face_auth`, a face comparada com a captura de referência que o CPF já tem; `pf_onboarding`, quando o CPF ainda não tinha captura de referência e a tentativa abriu o cadastro da pessoa física. Nulo na chave de empresa integradora.
+	CheckKind NullableString `json:"check_kind"`
 	// CPF do titular, 11 dígitos sem pontuação.
 	TaxId string `json:"tax_id" validate:"regexp=^\\\\d{11}$"`
 	// CNPJ da empresa enviado na criação; nulo quando a tentativa não tem empresa.
@@ -51,7 +51,7 @@ type _FaceAuthenticationPageItemsInner FaceAuthenticationPageItemsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFaceAuthenticationPageItemsInner(id string, externalId string, status string, checkKind string, taxId string, companyTaxId NullableString, rejectionReason NullableString, createdAt time.Time, expiresAt time.Time, finishedAt NullableTime) *FaceAuthenticationPageItemsInner {
+func NewFaceAuthenticationPageItemsInner(id string, externalId string, status string, checkKind NullableString, taxId string, companyTaxId NullableString, rejectionReason NullableString, createdAt time.Time, expiresAt time.Time, finishedAt NullableTime) *FaceAuthenticationPageItemsInner {
 	this := FaceAuthenticationPageItemsInner{}
 	this.Id = id
 	this.ExternalId = externalId
@@ -147,27 +147,29 @@ func (o *FaceAuthenticationPageItemsInner) SetStatus(v string) {
 }
 
 // GetCheckKind returns the CheckKind field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *FaceAuthenticationPageItemsInner) GetCheckKind() string {
-	if o == nil {
+	if o == nil || o.CheckKind.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.CheckKind
+	return *o.CheckKind.Get()
 }
 
 // GetCheckKindOk returns a tuple with the CheckKind field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *FaceAuthenticationPageItemsInner) GetCheckKindOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CheckKind, true
+	return o.CheckKind.Get(), o.CheckKind.IsSet()
 }
 
 // SetCheckKind sets field value
 func (o *FaceAuthenticationPageItemsInner) SetCheckKind(v string) {
-	o.CheckKind = v
+	o.CheckKind.Set(&v)
 }
 
 // GetTaxId returns the TaxId field value
@@ -333,7 +335,7 @@ func (o FaceAuthenticationPageItemsInner) ToMap() (map[string]interface{}, error
 	toSerialize["id"] = o.Id
 	toSerialize["external_id"] = o.ExternalId
 	toSerialize["status"] = o.Status
-	toSerialize["check_kind"] = o.CheckKind
+	toSerialize["check_kind"] = o.CheckKind.Get()
 	toSerialize["tax_id"] = o.TaxId
 	toSerialize["company_tax_id"] = o.CompanyTaxId.Get()
 	toSerialize["rejection_reason"] = o.RejectionReason.Get()
